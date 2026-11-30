@@ -27,7 +27,7 @@
   ITEMS.forEach(function (it) { BY_ID[it.id] = it; });
 
   var app = document.getElementById("app");
-  var STORE_KEY = "health_answer_study_v1:" + (PID || "test") + ":" + (SET || "all");
+  var STORE_KEY = "health_answer_study_v2:" + (PID || "test") + ":" + (SET || "all");
 
   // ------------------------------------------------------------------ helpers
   function esc(s) {
