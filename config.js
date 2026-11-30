@@ -1,0 +1,22 @@
+// Settings of the study. Edit this file only.
+window.STUDY_CONFIG = {
+  // Web app URL of the Google Apps Script that stores the answers
+  // (see backend/SETUP.md). While this is empty the page runs in preview
+  // mode and nothing is saved.
+  endpoint: "",
+
+  // Completion code of the study in Prolific ("Redirect participants" option).
+  // The page sends the participant to
+  // https://app.prolific.com/submissions/complete?cc=<code> at the end.
+  completionCode: "",
+
+  // Shown on the welcome screen.
+  estimatedMinutes: 50,
+
+  // The Next button of a task unlocks after this many seconds.
+  minSecondsPerTask: 8,
+
+  // Extra consent text, for example an ethics approval number or a contact
+  // address. Plain text. Leave empty for none.
+  consentExtra: "",
+};
