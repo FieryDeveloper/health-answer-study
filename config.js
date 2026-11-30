@@ -11,7 +11,7 @@ window.STUDY_CONFIG = {
   completionCode: "CSE9VXOJ",
 
   // Shown on the welcome screen.
-  estimatedMinutes: 90,
+  estimatedMinutes: 45,
 
   // The Next button of a task unlocks after this many seconds.
   minSecondsPerTask: 8,

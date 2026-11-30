@@ -44,7 +44,7 @@ If you change `Code.gs` later, use **Deploy > Manage deployments > Edit > New ve
 3. **Device.** Allow desktop only. The two answers are shown side by side.
 4. **Time.** Set the estimated time to match `estimatedMinutes` in `config.js`, and pay for that time.
 
-To split the 30 tasks over two shorter studies, add `&set=A` to one study link and `&set=B` to the other. Each then shows 15 tasks.
+To split the tasks over two shorter studies, add `&set=A` to one study link and `&set=B` to the other. Each then shows half of the tasks.
 
 ## 3. Test before you publish
 
