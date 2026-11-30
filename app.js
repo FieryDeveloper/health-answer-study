@@ -186,8 +186,16 @@
     var opt = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" };
     return fetch(CFG.endpoint, opt).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      return true;
-    }).catch(function () {
+      // The endpoint answers {"ok":true}. {"ok":false} means it could not store
+      // the row, so the row stays in the queue and is sent again.
+      return r.text().then(function (txt) {
+        var rejected = false;
+        try { rejected = JSON.parse(txt).ok === false; } catch (e) { /* not JSON: accept */ }
+        if (rejected) { var err = new Error("endpoint refused the row"); err.keep = true; throw err; }
+        return true;
+      });
+    }).catch(function (err) {
+      if (err && err.keep) throw err;
       // Some browsers block reading the reply. The request itself still arrives.
       return fetch(CFG.endpoint, { method: "POST", mode: "no-cors", headers: opt.headers, body: body })
         .then(function () { return true; });
