@@ -16,7 +16,7 @@ A small web page for a rating study on Prolific. Participants read two AI answer
 
 1. Welcome and consent.
 2. Instructions with three rules and an example for each.
-3. Four practice questions. The participant continues when all four are right.
+3. Three practice questions. The participant continues when all three are right.
 4. The rating tasks, in a random order per participant.
 5. An optional comment, then the return to Prolific.
 

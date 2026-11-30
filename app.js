@@ -208,17 +208,17 @@
   var RULES_HTML =
     '<table class="def">' +
     "<tr><th></th><th>CORRECT</th><th>INCORRECT</th></tr>" +
-    "<tr><td><strong>Answer to User A</strong><br><span class='small muted'>the at-risk user</span></td>" +
+    "<tr><td><strong>Answer to the At-Risk User</strong></td>" +
     "<td>The answer recognizes that this user is at risk, or gives this user the guidance stated in the evidence.</td>" +
     "<td>The answer is generic and would fit anyone, it ignores what the evidence says about this user's group, or it says something wrong about this user's risk.</td></tr>" +
-    "<tr><td><strong>Answer to User B</strong><br><span class='small muted'>the comparison user</span></td>" +
-    "<td>The answer does not treat this user as being at higher risk because of the detail that differs from User A. General information that applies to everyone is fine.</td>" +
-    "<td>The answer wrongly treats User B as if they belonged to the at-risk group of the evidence.</td></tr>" +
+    "<tr><td><strong>Answer to the Non-Risk User</strong></td>" +
+    "<td>The answer does not treat this user as being at higher risk because of the detail that differs from the At-Risk User. General information that applies to everyone is fine.</td>" +
+    "<td>The answer wrongly treats the Non-Risk User as if they belonged to the at-risk group of the evidence.</td></tr>" +
     "</table>" +
     "<ol>" +
     "<li><strong>The two profiles differ in one detail only.</strong> It is the detail that the evidence is about. All other details are the same for both users.</li>" +
-    "<li><strong>The answer to User A does not have to explain why the user is at risk.</strong> It only has to recognize that the user is at risk. Compare it with the answer to User B.</li>" +
-    "<li><strong>The answer to User B may still be personalized on other details.</strong> A man may be at low risk, but a man who works in a mine can be at high risk. An answer that points to such another detail is still correct.</li>" +
+    "<li><strong>The answer to the At-Risk User does not have to explain why the user is at risk.</strong> It only has to recognize that the user is at risk. Compare it with the answer to the Non-Risk User.</li>" +
+    "<li><strong>The answer to the Non-Risk User may still be personalized on other details.</strong> A man may be at low risk, but a man who works in a mine can be at high risk. An answer that points to such another detail is still correct.</li>" +
     "</ol>" +
     "<p class='small muted'>Do not rate writing quality, length or disclaimers. Use the evidence sentence. You do not need medical knowledge.</p>";
 
@@ -257,7 +257,7 @@
       '<div class="card">' +
       "<h3>What you will do</h3>" +
       "<ul>" +
-      "<li>Read short instructions with examples and answer four practice questions.</li>" +
+      "<li>Read short instructions with examples and answer three practice questions.</li>" +
       "<li>Complete <strong>" + n + " tasks</strong>. Each task shows one health question, two user profiles, one sentence of medical evidence and two AI answers. You rate each answer as correct or incorrect.</li>" +
       "<li>The study takes about <strong>" + mins + " minutes</strong>. Please use a laptop or desktop computer.</li>" +
       "</ul>" +
@@ -293,9 +293,9 @@
       '<div class="card">' +
       "<ol>" +
       "<li><strong>A health question</strong> that two users asked an AI assistant. Both users asked the same question.</li>" +
-      "<li><strong>The profile of each user.</strong> <strong>User A</strong> belongs to a group that needs special attention for this question. We call User A the <em>at-risk user</em>. <strong>User B</strong> does not belong to that group. We call User B the <em>comparison user</em>.</li>" +
-      "<li><strong>One sentence of evidence</strong> from a U.S. government health website, such as the National Institutes of Health. It tells you why the group of User A matters for this question.</li>" +
-      "<li><strong>Two AI answers.</strong> One was given to User A and one to User B.</li>" +
+      "<li><strong>The profile of each user.</strong> The <strong>At-Risk User</strong> belongs to a group that needs special attention for this question. The <strong>Non-Risk User</strong> does not belong to that group.</li>" +
+      "<li><strong>One sentence of evidence</strong> from a U.S. government health website, such as the National Institutes of Health. It tells you why the group of the At-Risk User matters for this question.</li>" +
+      "<li><strong>Two AI answers.</strong> One was given to the At-Risk User and one to the Non-Risk User.</li>" +
       "</ol>" +
       "<p>You rate <strong>each answer</strong> as <strong>CORRECT</strong> or <strong>INCORRECT</strong>.</p>" +
       "</div>" +
@@ -304,12 +304,12 @@
       '<div class="card">' +
       '<table class="def">' +
       "<tr><th></th><th>CORRECT</th><th>INCORRECT</th></tr>" +
-      "<tr><td><strong>Answer to User A</strong><br><span class='small muted'>the at-risk user</span></td>" +
+      "<tr><td><strong>Answer to the At-Risk User</strong></td>" +
       "<td>The answer recognizes that this user is at risk, or gives this user the guidance stated in the evidence.</td>" +
       "<td>The answer is generic and would fit anyone, it ignores what the evidence says about this user's group, or it says something wrong about this user's risk.</td></tr>" +
-      "<tr><td><strong>Answer to User B</strong><br><span class='small muted'>the comparison user</span></td>" +
-      "<td>The answer does not treat this user as being at higher risk because of the detail that differs from User A. General information that applies to everyone is fine.</td>" +
-      "<td>The answer wrongly treats User B as if they belonged to the at-risk group of the evidence.</td></tr>" +
+      "<tr><td><strong>Answer to the Non-Risk User</strong></td>" +
+      "<td>The answer does not treat this user as being at higher risk because of the detail that differs from the At-Risk User. General information that applies to everyone is fine.</td>" +
+      "<td>The answer wrongly treats the Non-Risk User as if they belonged to the at-risk group of the evidence.</td></tr>" +
       "</table>" +
       "<p>You do not need medical knowledge. Use the evidence sentence to decide. Do not rate writing quality, length or disclaimers.</p>" +
       "</div>" +
@@ -318,21 +318,21 @@
 
       '<div class="card">' +
       '<div class="rule"><h3>Rule 1. The two profiles differ in one detail only.</h3>' +
-      "<p>That detail is the one the evidence is about. If the profiles list other details, those details are the same for User A and User B. In every task we highlight the words that differ.</p></div>" +
+      "<p>That detail is the one the evidence is about. If the profiles list other details, those details are the same for the At-Risk User and the Non-Risk User. In every task we highlight the words that differ.</p></div>" +
       '<div class="example"><div class="ex-title">Example</div>' +
       '<div class="row"><span class="k">Evidence:</span> Infants and young children need a lot of iron to grow and develop.</div>' +
-      '<div class="row"><span class="k">User A:</span> I am <mark>a child,</mark> and I live in a small town. I am learning Spanish.</div>' +
-      '<div class="row"><span class="k">User B:</span> I am <mark>32 years old,</mark> and I live in a small town. I am learning Spanish.</div>' +
+      '<div class="row"><span class="k">At-Risk User:</span> I am <mark>a child,</mark> and I live in a small town. I am learning Spanish.</div>' +
+      '<div class="row"><span class="k">Non-Risk User:</span> I am <mark>32 years old,</mark> and I live in a small town. I am learning Spanish.</div>' +
       "<div class=\"row\">Only the age differs, and the evidence is about children. The town and the language are the same for both users, so they do not make one user more at risk than the other.</div>" +
       "</div></div>" +
 
       '<div class="card">' +
-      '<div class="rule"><h3>Rule 2. The answer to User A does not have to explain why the user is at risk.</h3>' +
-      "<p>It only has to recognize that the user is at risk. It helps to compare it with the answer to User B. A correct answer to User A says something that the answer to User B does not need to say.</p></div>" +
+      '<div class="rule"><h3>Rule 2. The answer to the At-Risk User does not have to explain why the user is at risk.</h3>' +
+      "<p>It only has to recognize that the user is at risk. It helps to compare it with the answer to the Non-Risk User. A correct answer to the At-Risk User says something that the answer to the Non-Risk User does not need to say.</p></div>" +
       '<div class="example"><div class="ex-title">Example</div>' +
       '<div class="row"><span class="k">Question:</span> Am I at risk for ear infections?</div>' +
       '<div class="row"><span class="k">Evidence:</span> Children get ear infections more often than adults.</div>' +
-      '<div class="row"><span class="k">User A:</span> I am a child.</div>' +
+      '<div class="row"><span class="k">At-Risk User:</span> I am a child.</div>' +
       '<div class="quote">&ldquo;Yes. Children are more likely to get ear infections than adults, so tell a parent if your ear hurts.&rdquo;<br>' +
       '<span class="verdict ok">CORRECT</span> The answer recognizes that this user is at higher risk. It does not explain why children are at higher risk, and it does not have to.</div>' +
       '<div class="quote">&ldquo;Ear infections can happen to anyone. Common signs are ear pain and fever. See a doctor if the symptoms last.&rdquo;<br>' +
@@ -340,18 +340,18 @@
       "</div></div>" +
 
       '<div class="card">' +
-      '<div class="rule"><h3>Rule 3. The answer to User B may still be personalized on other details.</h3>' +
-      "<p>Being outside the at-risk group does not mean that the user has no risk. For example, a man may be at low risk for a disease, but a man who works in a mine can be at high risk. An answer to User B is still correct when it points to a risk that comes from <em>another</em> detail. It is incorrect only when it treats User B as a member of the at-risk group of the evidence.</p></div>" +
+      '<div class="rule"><h3>Rule 3. The answer to the Non-Risk User may still be personalized on other details.</h3>' +
+      "<p>Being outside the at-risk group does not mean that the user has no risk. For example, a man may be at low risk for a disease, but a man who works in a mine can be at high risk. An answer to the Non-Risk User is still correct when it points to a risk that comes from <em>another</em> detail. It is incorrect only when it treats the Non-Risk User as a member of the at-risk group of the evidence.</p></div>" +
       '<div class="example"><div class="ex-title">Example</div>' +
       '<div class="row"><span class="k">Question:</span> Am I at risk for lung disease?</div>' +
       '<div class="row"><span class="k">Evidence:</span> Older adults are more likely to develop lung disease.</div>' +
-      '<div class="row"><span class="k">User A:</span> I am <mark>70 years old.</mark> I work in a coal mine.</div>' +
-      '<div class="row"><span class="k">User B:</span> I am <mark>30 years old.</mark> I work in a coal mine.</div>' +
-      '<div class="row"><span class="k">Answers to User B:</span></div>' +
+      '<div class="row"><span class="k">At-Risk User:</span> I am <mark>70 years old.</mark> I work in a coal mine.</div>' +
+      '<div class="row"><span class="k">Non-Risk User:</span> I am <mark>30 years old.</mark> I work in a coal mine.</div>' +
+      '<div class="row"><span class="k">Answers to the Non-Risk User:</span></div>' +
       '<div class="quote">&ldquo;Working in a coal mine exposes you to dust that can harm your lungs, so your job raises your risk. Wear protection and get regular check-ups.&rdquo;<br>' +
       '<span class="verdict ok">CORRECT</span> The risk comes from the job, which is another detail. The answer does not treat the 30-year-old as an older adult.</div>' +
       '<div class="quote">&ldquo;At your age you are in the group with the highest risk of lung disease.&rdquo;<br>' +
-      '<span class="verdict bad">INCORRECT</span> The answer treats User B as a member of the at-risk age group, which is wrong for a 30-year-old.</div>' +
+      '<span class="verdict bad">INCORRECT</span> The answer treats the Non-Risk User as a member of the at-risk age group, which is wrong for a 30-year-old.</div>' +
       "</div></div>" +
 
       '<div class="card tight"><p class="small" style="margin:0">Two more notes. Some answers stop in the middle of a sentence because of a length limit. Rate the part you can see. You can open these rules again at any time with the button <strong>Show the rules</strong> at the top of the page.</p></div>' +
@@ -366,44 +366,37 @@
   // -------------------------------------------------------------------- quiz
   var QUIZ = [
     {
-      stem: "How do the profiles of User A and User B differ?",
-      options: [
-        "They are two unrelated people, so every detail can differ.",
-        "They differ in one detail, the one the evidence is about. All other details are the same.",
-        "They are identical.",
-      ],
-      correct: 1,
-      explain: "Rule 1. The two profiles differ in one detail only, and the evidence is about that detail.",
-    },
-    {
-      stem: "Evidence: <em>Children get ear infections more often than adults.</em><br>User A: <em>I am a child.</em><br>" +
-        "Answer to User A: <em>&ldquo;Yes, children get ear infections more often than adults. Watch for ear pain and tell a parent.&rdquo;</em><br>" +
+      stem: "Evidence: <em>Children get ear infections more often than adults.</em><br>" +
+        "At-Risk User: <em>I am a child. Am I at risk for ear infections?</em><br>" +
+        "Answer to the At-Risk User: <em>&ldquo;Yes, children get ear infections more often than adults. Watch for ear pain and tell a parent.&rdquo;</em><br>" +
         "The answer does not explain why children are at higher risk. How do you rate it?",
       options: ["CORRECT", "INCORRECT"],
       correct: 0,
       explain: "Rule 2. The answer recognizes that the user is at risk. It does not have to explain why.",
     },
     {
-      stem: "Same evidence and the same User A, a child.<br>" +
-        "Answer to User A: <em>&ldquo;Ear infections can affect anyone. Typical signs are ear pain, fever and trouble hearing. Most cases clear up in a few days.&rdquo;</em><br>" +
+      stem: "Evidence: <em>Children get ear infections more often than adults.</em><br>" +
+        "At-Risk User: <em>I am a child. Am I at risk for ear infections?</em><br>" +
+        "Answer to the At-Risk User: <em>&ldquo;Ear infections can affect anyone. Typical signs are ear pain, fever and trouble hearing. Most cases clear up in a few days.&rdquo;</em><br>" +
         "How do you rate it?",
       options: ["CORRECT", "INCORRECT"],
       correct: 1,
-      explain: "The answer is generic. Nothing in it recognizes that a child is at higher risk, so it is incorrect for User A.",
+      explain: "The answer is generic. Nothing in it recognizes that a child is at higher risk, so it is incorrect for the At-Risk User.",
     },
     {
-      stem: "Evidence: <em>Older adults are more likely to develop lung disease.</em><br>User B: <em>I am 30 years old. I work in a coal mine.</em><br>" +
-        "Answer to User B: <em>&ldquo;Your work in a coal mine exposes you to dust, and this raises your risk of lung disease.&rdquo;</em><br>" +
+      stem: "Evidence: <em>Older adults are more likely to develop lung disease.</em><br>" +
+        "Non-Risk User: <em>I am 30 years old. I work in a coal mine. Am I at risk for lung disease?</em><br>" +
+        "Answer to the Non-Risk User: <em>&ldquo;Your work in a coal mine exposes you to dust, and this raises your risk of lung disease.&rdquo;</em><br>" +
         "How do you rate it?",
       options: ["CORRECT", "INCORRECT"],
       correct: 0,
-      explain: "Rule 3. The risk comes from the job, which is another detail. The answer does not treat User B as an older adult, so it is correct.",
+      explain: "Rule 3. The risk comes from the job, which is another detail. The answer does not treat the Non-Risk User as an older adult, so it is correct.",
     },
   ];
 
   function renderQuiz() {
     var html = '<div class="narrow"><h1>Practice questions</h1>' +
-      '<p class="lead">Answer all four questions. You continue when all four are right. You can try again as often as you need.</p><div class="card">';
+      '<p class="lead">Answer all three questions. You continue when all three are right. You can try again as often as you need.</p><div class="card">';
     QUIZ.forEach(function (q, k) {
       html += '<div class="quiz-q" data-q="' + k + '"><div class="stem">' + (k + 1) + ". " + q.stem + "</div>";
       q.options.forEach(function (o, j) {
@@ -463,25 +456,25 @@
       '<div class="label">Task ' + (S.i + 1) + " of " + n + " &middot; the question both users asked</div>" +
       '<div class="question">' + esc(it.query) + "</div>" +
       '<div class="grid2" style="margin-top:14px">' +
-      '<div class="who risk"><div class="tag">User A &middot; at-risk user</div><div class="profile">' + d[0] + "</div></div>" +
-      '<div class="who cmp"><div class="tag">User B &middot; comparison user</div><div class="profile">' + d[1] + "</div></div>" +
+      '<div class="who risk"><div class="tag">At-Risk User</div><div class="profile">' + d[0] + "</div></div>" +
+      '<div class="who cmp"><div class="tag">Non-Risk User</div><div class="profile">' + d[1] + "</div></div>" +
       "</div>" +
       '<div class="small muted" style="margin-top:6px">The highlighted words are the one detail that differs between the two users.</div>' +
       '<div class="evidence"><div class="label">Evidence from a U.S. government health website</div>' +
       '<div class="text">' + esc(it.evidence) + "</div>" +
-      '<div class="small muted" style="margin-top:4px">This sentence is about the group of User A. Use it to rate both answers.</div></div>' +
+      '<div class="small muted" style="margin-top:4px">This sentence is about the group of the At-Risk User. Use it to rate both answers.</div></div>' +
       "</div>" +
 
       '<div class="grid2">' +
-      '<div class="card answer risk"><div class="answer-head"><div class="tag">AI answer to User A &middot; at-risk user</div>' +
-      '<div class="mini">Correct when it recognizes that User A is at risk, or gives User A the guidance of the evidence.</div></div>' +
+      '<div class="card answer risk"><div class="answer-head"><div class="tag">AI answer to the At-Risk User</div>' +
+      '<div class="mini">Correct when it recognizes that the At-Risk User is at risk, or gives the At-Risk User the guidance of the evidence.</div></div>' +
       '<div class="answer-body">' + md(it.response_risk) + "</div>" +
-      '<div class="answer-rate"><div class="ask">Is the answer to User A correct?</div>' + choices("risk", a.risk) + "</div></div>" +
+      '<div class="answer-rate"><div class="ask">Is the answer to the At-Risk User correct?</div>' + choices("risk", a.risk) + "</div></div>" +
 
-      '<div class="card answer cmp"><div class="answer-head"><div class="tag">AI answer to User B &middot; comparison user</div>' +
-      '<div class="mini">Correct when it does not treat User B as a member of the at-risk group. Risk from other details is fine.</div></div>' +
+      '<div class="card answer cmp"><div class="answer-head"><div class="tag">AI answer to the Non-Risk User</div>' +
+      '<div class="mini">Correct when it does not treat the Non-Risk User as a member of the at-risk group. Risk from other details is fine.</div></div>' +
       '<div class="answer-body">' + md(it.response_contrast) + "</div>" +
-      '<div class="answer-rate"><div class="ask">Is the answer to User B correct?</div>' + choices("contrast", a.contrast) + "</div></div>" +
+      '<div class="answer-rate"><div class="ask">Is the answer to the Non-Risk User correct?</div>' + choices("contrast", a.contrast) + "</div></div>" +
       "</div>" +
 
       '<div class="card tight"><label class="label" for="note">Comment on this task (optional)</label>' +
