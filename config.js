@@ -8,10 +8,10 @@ window.STUDY_CONFIG = {
   // Completion code of the study in Prolific ("Redirect participants" option).
   // The page sends the participant to
   // https://app.prolific.com/submissions/complete?cc=<code> at the end.
-  completionCode: "",
+  completionCode: "CSE9VXOJ",
 
   // Shown on the welcome screen.
-  estimatedMinutes: 50,
+  estimatedMinutes: 90,
 
   // The Next button of a task unlocks after this many seconds.
   minSecondsPerTask: 8,
